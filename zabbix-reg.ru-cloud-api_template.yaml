@@ -19,7 +19,7 @@ zabbix_export:
         License: MIT (c) 2025-2026 Konstantin Tyutyunnik
       vendor:
         name: itforprof.com
-        version: 1.5.5
+        version: 1.5.6
       groups:
         - name: REG.RU
       items:
@@ -437,8 +437,7 @@ zabbix_export:
             - type: JSONPATH
               parameters:
                 - $.reglets
-              error_handler: CUSTOM_VALUE
-              error_handler_params: '[]'
+              error_handler: DISCARD_VALUE
             - type: JSONPATH
               parameters:
                 - '$.length()'
@@ -469,8 +468,7 @@ zabbix_export:
             - type: JSONPATH
               parameters:
                 - $.reglets
-              error_handler: CUSTOM_VALUE
-              error_handler_params: '[]'
+              error_handler: DISCARD_VALUE
             - type: JAVASCRIPT
               parameters:
                 - |
@@ -499,8 +497,7 @@ zabbix_export:
             - type: JSONPATH
               parameters:
                 - $.reglets
-              error_handler: CUSTOM_VALUE
-              error_handler_params: '[]'
+              error_handler: DISCARD_VALUE
             - type: JAVASCRIPT
               parameters:
                 - |
@@ -530,8 +527,7 @@ zabbix_export:
             - type: JSONPATH
               parameters:
                 - $.reglets
-              error_handler: CUSTOM_VALUE
-              error_handler_params: '[]'
+              error_handler: DISCARD_VALUE
             - type: JAVASCRIPT
               parameters:
                 - |
@@ -561,8 +557,7 @@ zabbix_export:
             - type: JSONPATH
               parameters:
                 - $.reglets
-              error_handler: CUSTOM_VALUE
-              error_handler_params: '[]'
+              error_handler: DISCARD_VALUE
             - type: JAVASCRIPT
               parameters:
                 - |
@@ -592,8 +587,7 @@ zabbix_export:
             - type: JSONPATH
               parameters:
                 - $.reglets
-              error_handler: CUSTOM_VALUE
-              error_handler_params: '[]'
+              error_handler: DISCARD_VALUE
             - type: JAVASCRIPT
               parameters:
                 - |
@@ -816,7 +810,7 @@ zabbix_export:
               value: availability
           triggers:
             - uuid: c6b621295c3c414097d4a162048038be
-              expression: 'find(/REG.RU CLOUD/rrc.api.status,,"regexp","^error")=1 and find(/REG.RU CLOUD/rrc.api.status,#2,"regexp","^error")=1 and find(/REG.RU CLOUD/rrc.api.status,#3,"regexp","^error")=1'
+              expression: 'count(/REG.RU CLOUD/rrc.api.status,#3,"regexp","^error")=3'
               name: 'RRC: API errors (3 consecutive)'
               event_name: 'REG.RU CLOUD: API возвращает ошибки 3 раза подряд: {ITEM.VALUE}'
               priority: HIGH
@@ -891,7 +885,11 @@ zabbix_export:
               preprocessing:
                 - type: JSONPATH
                   parameters:
-                    - '$.reglets[?(@.id=={#REGLET_ID})].status.first()'
+                    - $.reglets
+                  error_handler: DISCARD_VALUE
+                - type: JSONPATH
+                  parameters:
+                    - '$[?(@.id=={#REGLET_ID})].status.first()'
                   error_handler: CUSTOM_VALUE
                   error_handler_params: 'unknown'
               master_item:
@@ -915,7 +913,11 @@ zabbix_export:
               preprocessing:
                 - type: JSONPATH
                   parameters:
-                    - '$.reglets[?(@.id=={#REGLET_ID})].vcpus.first()'
+                    - $.reglets
+                  error_handler: DISCARD_VALUE
+                - type: JSONPATH
+                  parameters:
+                    - '$[?(@.id=={#REGLET_ID})].vcpus.first()'
                   error_handler: CUSTOM_VALUE
                   error_handler_params: '0'
               master_item:
@@ -939,7 +941,11 @@ zabbix_export:
               preprocessing:
                 - type: JSONPATH
                   parameters:
-                    - '$.reglets[?(@.id=={#REGLET_ID})].memory.first()'
+                    - $.reglets
+                  error_handler: DISCARD_VALUE
+                - type: JSONPATH
+                  parameters:
+                    - '$[?(@.id=={#REGLET_ID})].memory.first()'
                   error_handler: CUSTOM_VALUE
                   error_handler_params: '0'
               master_item:
@@ -963,7 +969,11 @@ zabbix_export:
               preprocessing:
                 - type: JSONPATH
                   parameters:
-                    - '$.reglets[?(@.id=={#REGLET_ID})].disk.first()'
+                    - $.reglets
+                  error_handler: DISCARD_VALUE
+                - type: JSONPATH
+                  parameters:
+                    - '$[?(@.id=={#REGLET_ID})].disk.first()'
                   error_handler: CUSTOM_VALUE
                   error_handler_params: '0'
               master_item:
@@ -987,7 +997,11 @@ zabbix_export:
               preprocessing:
                 - type: JSONPATH
                   parameters:
-                    - '$.reglets[?(@.id=={#REGLET_ID})].ip.first()'
+                    - $.reglets
+                  error_handler: DISCARD_VALUE
+                - type: JSONPATH
+                  parameters:
+                    - '$[?(@.id=={#REGLET_ID})].ip.first()'
                   error_handler: CUSTOM_VALUE
                   error_handler_params: ''
               master_item:
@@ -1011,7 +1025,11 @@ zabbix_export:
               preprocessing:
                 - type: JSONPATH
                   parameters:
-                    - '$.reglets[?(@.id=={#REGLET_ID})].region_slug.first()'
+                    - $.reglets
+                  error_handler: DISCARD_VALUE
+                - type: JSONPATH
+                  parameters:
+                    - '$[?(@.id=={#REGLET_ID})].region_slug.first()'
                   error_handler: CUSTOM_VALUE
                   error_handler_params: ''
               master_item:
@@ -1035,7 +1053,11 @@ zabbix_export:
               preprocessing:
                 - type: JSONPATH
                   parameters:
-                    - '$.reglets[?(@.id=={#REGLET_ID})].size.price.first()'
+                    - $.reglets
+                  error_handler: DISCARD_VALUE
+                - type: JSONPATH
+                  parameters:
+                    - '$[?(@.id=={#REGLET_ID})].size.price.first()'
                   error_handler: CUSTOM_VALUE
                   error_handler_params: '0'
               master_item:
@@ -1059,7 +1081,11 @@ zabbix_export:
               preprocessing:
                 - type: JSONPATH
                   parameters:
-                    - '$.reglets[?(@.id=={#REGLET_ID})].size.price_month.first()'
+                    - $.reglets
+                  error_handler: DISCARD_VALUE
+                - type: JSONPATH
+                  parameters:
+                    - '$[?(@.id=={#REGLET_ID})].size.price_month.first()'
                   error_handler: CUSTOM_VALUE
                   error_handler_params: '0'
               master_item:
@@ -1082,7 +1108,11 @@ zabbix_export:
               preprocessing:
                 - type: JSONPATH
                   parameters:
-                    - '$.reglets[?(@.id=={#REGLET_ID})].backups_enabled.first()'
+                    - $.reglets
+                  error_handler: DISCARD_VALUE
+                - type: JSONPATH
+                  parameters:
+                    - '$[?(@.id=={#REGLET_ID})].backups_enabled.first()'
                   error_handler: CUSTOM_VALUE
                   error_handler_params: 'false'
                 - type: BOOL_TO_DECIMAL
@@ -1109,7 +1139,11 @@ zabbix_export:
               preprocessing:
                 - type: JSONPATH
                   parameters:
-                    - '$.reglets[?(@.id=={#REGLET_ID})].image'
+                    - $.reglets
+                  error_handler: DISCARD_VALUE
+                - type: JSONPATH
+                  parameters:
+                    - '$[?(@.id=={#REGLET_ID})].image'
                   error_handler: CUSTOM_VALUE
                   error_handler_params: '{}'
                 - type: JAVASCRIPT
@@ -1139,7 +1173,11 @@ zabbix_export:
               preprocessing:
                 - type: JSONPATH
                   parameters:
-                    - '$.reglets[?(@.id=={#REGLET_ID})].created_at.first()'
+                    - $.reglets
+                  error_handler: DISCARD_VALUE
+                - type: JSONPATH
+                  parameters:
+                    - '$[?(@.id=={#REGLET_ID})].created_at.first()'
                   error_handler: CUSTOM_VALUE
                   error_handler_params: ''
               master_item:
@@ -1162,7 +1200,11 @@ zabbix_export:
               preprocessing:
                 - type: JSONPATH
                   parameters:
-                    - '$.reglets[?(@.id=={#REGLET_ID})].is_blocked.first()'
+                    - $.reglets
+                  error_handler: DISCARD_VALUE
+                - type: JSONPATH
+                  parameters:
+                    - '$[?(@.id=={#REGLET_ID})].is_blocked.first()'
                   error_handler: CUSTOM_VALUE
                   error_handler_params: '0'
               master_item:
@@ -1187,7 +1229,11 @@ zabbix_export:
               preprocessing:
                 - type: JSONPATH
                   parameters:
-                    - '$.reglets[?(@.id=={#REGLET_ID})].locked.first()'
+                    - $.reglets
+                  error_handler: DISCARD_VALUE
+                - type: JSONPATH
+                  parameters:
+                    - '$[?(@.id=={#REGLET_ID})].locked.first()'
                   error_handler: CUSTOM_VALUE
                   error_handler_params: '0'
               master_item:
@@ -1213,7 +1259,11 @@ zabbix_export:
               preprocessing:
                 - type: JSONPATH
                   parameters:
-                    - '$.reglets[?(@.id=={#REGLET_ID})].blocks.first()'
+                    - $.reglets
+                  error_handler: DISCARD_VALUE
+                - type: JSONPATH
+                  parameters:
+                    - '$[?(@.id=={#REGLET_ID})].blocks.first()'
                   error_handler: CUSTOM_VALUE
                   error_handler_params: '[]'
                 - type: JAVASCRIPT
@@ -1242,7 +1292,11 @@ zabbix_export:
               preprocessing:
                 - type: JSONPATH
                   parameters:
-                    - '$.reglets[?(@.id=={#REGLET_ID})].ipv6.first()'
+                    - $.reglets
+                  error_handler: DISCARD_VALUE
+                - type: JSONPATH
+                  parameters:
+                    - '$[?(@.id=={#REGLET_ID})].ipv6.first()'
                   error_handler: CUSTOM_VALUE
                   error_handler_params: ''
               master_item:
@@ -1266,7 +1320,11 @@ zabbix_export:
               preprocessing:
                 - type: JSONPATH
                   parameters:
-                    - '$.reglets[?(@.id=={#REGLET_ID})].hostname.first()'
+                    - $.reglets
+                  error_handler: DISCARD_VALUE
+                - type: JSONPATH
+                  parameters:
+                    - '$[?(@.id=={#REGLET_ID})].hostname.first()'
                   error_handler: CUSTOM_VALUE
                   error_handler_params: ''
               master_item:
@@ -1290,7 +1348,11 @@ zabbix_export:
               preprocessing:
                 - type: JSONPATH
                   parameters:
-                    - '$.reglets[?(@.id=={#REGLET_ID})].last_backup_date.first()'
+                    - $.reglets
+                  error_handler: DISCARD_VALUE
+                - type: JSONPATH
+                  parameters:
+                    - '$[?(@.id=={#REGLET_ID})].last_backup_date.first()'
                   error_handler: CUSTOM_VALUE
                   error_handler_params: ''
                 - type: JAVASCRIPT
