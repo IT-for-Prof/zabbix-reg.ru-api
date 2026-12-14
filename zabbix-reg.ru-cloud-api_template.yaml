@@ -19,7 +19,7 @@ zabbix_export:
         License: MIT (c) 2025-2026 Konstantin Tyutyunnik
       vendor:
         name: itforprof.com
-        version: 1.5.6
+        version: 1.5.7
       groups:
         - name: REG.RU
       items:
@@ -1380,7 +1380,7 @@ zabbix_export:
                 - tag: scope
                   value: availability
             - uuid: b663731e0fcb481e976de4415c53236b
-              expression: 'last(/REG.RU CLOUD/rrc.reglet.backups[{#REGLET_ID}])=0 and change(/REG.RU CLOUD/rrc.reglet.backups[{#REGLET_ID}])=1'
+              expression: 'last(/REG.RU CLOUD/rrc.reglet.backups[{#REGLET_ID}])=0 and change(/REG.RU CLOUD/rrc.reglet.backups[{#REGLET_ID}])=-1'
               name: 'VPS [{#REGLET_NAME}]: Backups were disabled'
               event_name: 'VPS {#REGLET_NAME}: Бэкапы были ОТКЛЮЧЕНЫ!'
               priority: WARNING
